@@ -82,13 +82,15 @@ function openProductModal(productId, initialSlideIndex = 0) {
     buyDirect.rel = "noopener";
     buyDirect.textContent = `Instant Checkout (${usdFmt.format(product.priceUsd)})`;
     buttons.push(buyDirect);
-  } else {
-    const instantInvoice = document.createElement("a");
-    instantInvoice.className = "btn btn-emerald";
-    instantInvoice.href = buildDirectInvoiceMailto(product);
-    instantInvoice.textContent = `Request Instant Stripe/PayPal Checkout (${usdFmt.format(product.priceUsd)})`;
-    buttons.push(instantInvoice);
   }
+
+  const instantInvoice = document.createElement("a");
+  instantInvoice.className = product.directCheckoutUrl ? "btn btn-secondary" : "btn btn-emerald";
+  instantInvoice.href = buildDirectInvoiceMailto(product);
+  instantInvoice.textContent = product.directCheckoutUrl
+    ? "Direct Invoice / Support"
+    : `Request Instant Stripe/PayPal Checkout (${usdFmt.format(product.priceUsd)})`;
+  buttons.push(instantInvoice);
 
   const bbbLink = document.createElement("a");
   bbbLink.className = "btn btn-secondary";
