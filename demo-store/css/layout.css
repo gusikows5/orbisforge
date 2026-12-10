@@ -1,0 +1,375 @@
+/* ==========================================================================
+   OrbisStore v1.0.0 — Structural Layout, Reset & Responsive Grid
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden],
+.hidden,
+.is-hidden {
+  display: none !important;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  background-color: var(--bg-canvas);
+  background-image:
+    linear-gradient(to right, var(--grid-line-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-color) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: top center;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Subtle top vignette so structural grid lines fade smoothly into solid canvas */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(10, 15, 28, 0.15) 0%, var(--bg-canvas) 460px);
+  z-index: 0;
+}
+
+html[data-theme="obsidian-modern"] body::before {
+  background: linear-gradient(180deg, rgba(9, 9, 11, 0.18) 0%, var(--bg-canvas) 460px);
+}
+
+body > :not(dialog):not(.skip-link):not(#toast-container) {
+  position: relative;
+  z-index: 1;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+h1 {
+  letter-spacing: -0.022em;
+  line-height: 1.08;
+}
+
+h2,
+h3 {
+  letter-spacing: -0.014em;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+select,
+a,
+input[type="checkbox"] {
+  touch-action: manipulation;
+}
+
+/* Accessible keyboard focus ring */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Tabular numeral utility & semantic defaults */
+.tabular,
+.pkg-price,
+#server-online-count,
+#discord-online-count,
+#cart-count-badge,
+#goal-progress-label,
+#cart-subtotal,
+#cart-discount,
+#cart-total,
+#modal-pkg-price,
+#rank-matrix-section td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Container Wrapper */
+.store-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(14px, 2vw, 28px);
+}
+
+/* Skip link for keyboard accessibility */
+.skip-link {
+  position: absolute;
+  inset-block-start: -100px;
+  inset-inline-start: 16px;
+  z-index: 1000;
+  padding: 10px 16px;
+  background: var(--accent-primary);
+  color: var(--accent-on-primary);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  inset-block-start: 12px;
+}
+
+/* ==========================================================================
+   Top Sticky Header Shell
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 50;
+  background-color: var(--bg-canvas-elevated);
+  border-block-end: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-sm);
+}
+
+.header-inner {
+  min-height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-block: 8px;
+  flex-wrap: wrap;
+}
+
+.header-brand-cluster {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.header-controls-cluster {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+/* ==========================================================================
+   Hero Armory Section
+   ========================================================================== */
+.hero-section {
+  padding-block: 18px 16px;
+}
+
+.hero-frame {
+  background: var(--hero-surface-bg);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: clamp(18px, 2.4vw, 28px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.85fr);
+  gap: clamp(18px, 2.6vw, 32px);
+  align-items: center;
+  box-shadow: var(--shadow-md);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.hero-telemetry-panel {
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* ==========================================================================
+   Main 2-Column Commerce Workspace (Catalog Left + Sidebar Right)
+   ========================================================================== */
+.commerce-main {
+  flex: 1;
+  padding-block: 8px 48px;
+}
+
+.commerce-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--sidebar-width);
+  gap: 24px;
+  align-items: start;
+}
+
+.catalog-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.sidebar-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  position: sticky;
+  inset-block-start: calc(var(--header-height) + 20px);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  border-block-start: 1px solid var(--border-hairline);
+  background-color: var(--bg-canvas-elevated);
+  padding-block: 24px;
+  margin-block-start: auto;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Verified Down to 375px Mobile Viewport)
+   ========================================================================== */
+@media (min-width: 1200px) {
+  .header-inner,
+  .site-header .header-brand-cluster,
+  .site-header .header-controls-cluster {
+    flex-wrap: nowrap;
+  }
+}
+
+@media (max-width: 1040px) {
+  .commerce-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar-column {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 16px;
+  }
+
+  .hero-frame {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .header-brand-cluster,
+  .header-controls-cluster {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .sidebar-column {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Legacy WebKit Scrollbar Fallback per Modern Web Guidance */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 5px;
+  }
+}
+
+/* Reduced Motion Accessibility Guard */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

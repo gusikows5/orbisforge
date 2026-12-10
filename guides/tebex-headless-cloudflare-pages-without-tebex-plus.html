@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Host a Custom Tebex Storefront on Cloudflare Pages for $0/mo (Without £12.50/mo Tebex Plus)</title>
+  <meta name="description" content="Step-by-step architecture guide for Minecraft, FiveM, Rust, and Hytale server owners: deploy a custom Tebex Headless API + Tebex.js modal webstore on Cloudflare Pages without paying £12.50/mo for Tebex Plus." />
+  <link rel="canonical" href="https://orbisforge.dev/guides/tebex-headless-cloudflare-pages-without-tebex-plus.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Host a Custom Tebex Store on Cloudflare Pages for $0/mo (No Tebex Plus Required)" />
+  <meta property="og:description" content="Use the official Tebex Headless API + Tebex.js in-page modal checkout on static edge CDNs for Minecraft, FiveM, Rust &amp; Hytale servers." />
+  <meta property="og:url" content="https://orbisforge.dev/guides/tebex-headless-cloudflare-pages-without-tebex-plus.html" />
+  <meta property="og:image" content="https://orbisforge.dev/assets/orbis-store-cover-1.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://orbisforge.dev/assets/orbis-store-cover-1.png" />
+  <link rel="icon" type="image/png" href="../assets/orbisforge-avatar.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "How to Host a Custom Tebex Storefront on Cloudflare Pages for $0/mo (Without £12.50/mo Tebex Plus)",
+    "author": {"@type": "Organization", "name": "OrbisForge Studio", "url": "https://orbisforge.dev/"},
+    "datePublished": "2026-12-10",
+    "image": "https://orbisforge.dev/assets/orbis-store-cover-1.png"
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../">
+        <img src="../assets/orbisforge-avatar.png" alt="OrbisForge Emblem" width="34" height="34" />
+        <span>OrbisForge Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../demo-store/">Live Store Demo</a>
+        <a href="../#commercial-stack">All Releases</a>
+        <a class="btn btn-emerald" href="https://www.creem.io/product/prod_1kA9Rd4X5w3YjzG2ujW6ur?theme=dark" target="_blank" rel="noopener">Get OrbisStore ($24.99)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container" style="max-inline-size: 880px;">
+      <span class="pill-badge">Tebex Headless Architecture • Minecraft / FiveM / Rust / Hytale</span>
+      <h1 style="margin: 0.8rem 0 1rem;">How to Host a Custom Tebex Webstore on Cloudflare Pages for $0/mo (Without Paying £12.50/mo for Tebex Plus)</h1>
+      <p style="color: var(--text-secondary); font-size: 1.05rem;">
+        On standard hosted Tebex webstores, editing Twig/HTML/CSS templates requires an ongoing <strong>Tebex Plus (£12.50/mo — ~$190/year)</strong> subscription. However, Tebex officially provides the <strong>Tebex Headless API</strong> and <strong><code>Tebex.js</code> Checkout SDK</strong> to <em>all</em> free-tier stores across Minecraft, FiveM, Rust, Garry's Mod, ARK, and Hytale.
+      </p>
+
+      <div class="checkout-box" style="margin-block: 1.5rem;">
+        <strong style="color: var(--accent-emerald-soft);">Try a Zero-Build Production Tebex Headless Store Live in Your Browser</strong>
+        <p style="margin: 0.4rem 0 0.9rem; color: var(--text-secondary); font-size: 0.92rem;">
+          Test theme preset switching (<em>Orbis Runic</em> vs <em>Obsidian Modern</em>), multi-currency display, XSS-sanitized package modals, and cart drawer state before writing a single line of code:
+        </p>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="../demo-store/">Launch Live Interactive Demo →</a>
+          <a class="btn btn-emerald" href="https://www.creem.io/product/prod_1kA9Rd4X5w3YjzG2ujW6ur?theme=dark" target="_blank" rel="noopener">Download OrbisStore Dual-Mode ($24.99)</a>
+        </div>
+      </div>
+
+      <h2>1. How Tebex Free Tier + Static Edge Hosting Works</h2>
+      <p>
+        When you decouple the frontend from hosted Twig templates, Tebex still acts as your 100% compliant <strong>Merchant of Record (MoR)</strong>—handling global VAT/sales tax, chargeback protection, PayPal/Stripe/Apple Pay processing, and in-game server command delivery—while your frontend runs as pure static HTML/CSS/ES Modules on Cloudflare Pages or GitHub Pages at <code>$0/mo</code>:
+      </p>
+      <ol style="color: var(--text-secondary);">
+        <li><strong>Catalog Fetch (Public Token Only):</strong> Client browser fetches categories and packages from <code>https://headless.tebex.io/api/accounts/{PUBLIC_WEBSTORE_TOKEN}/categories?includePackages=1</code>. <em>Never</em> embed your private Tebex Secret Key in client JS!</li>
+        <li><strong>Basket Creation &amp; Username Binding:</strong> Create a basket via <code>POST /api/accounts/{TOKEN}/baskets</code> (passing <code>username</code> for Minecraft/Hytale or authenticating FiveM/Steam via Tebex's basket auth URL).</li>
+        <li><strong>In-Page Modal Checkout via <code>Tebex.js</code>:</strong> Pass the returned <code>basketIdent</code> to <code>Tebex.checkout.init({ ident: basketIdent })</code> and call <code>Tebex.checkout.launch()</code>—buyers pay right inside an overlay modal without leaving your domain.</li>
+      </ol>
+
+      <h2>2. Two Production Traps Every Server Owner Must Avoid</h2>
+      <h3>Trap A: Unsanitized Package HTML (`innerHTML` XSS)</h3>
+      <p>
+        The Tebex Headless API returns rich HTML descriptions inside <code>package.description</code>. Dumping raw API HTML directly into <code>element.innerHTML</code> exposes buyers on your domain to script injection if a co-admin pastes unsafe third-party embed snippets. Always parse untrusted markup through <code>DOMParser</code> with a strict tag/attribute allowlist and strip all <code>on*</code> handlers, <code>&lt;script&gt;</code>, <code>&lt;iframe&gt;</code>, and <code>javascript:</code> URIs before calling <code>replaceChildren()</code>.
+      </p>
+
+      <h3>Trap B: Fragile Node.js / Next.js Build Pipelines for Non-Web-Dev Admins</h3>
+      <p>
+        Official Nuxt/Vue or Next.js headless starters require installing Node.js, resolving 400+ npm dependencies, and maintaining CI build pipelines just to change a server IP or Discord link. Using clean <strong>native ES Modules + CSS Custom Properties</strong> lets any server owner edit a single <code>store.config.js</code> file in Notepad and drag-and-drop the folder straight into Cloudflare Pages.
+      </p>
+
+      <h2>3. Free Open-Source Tebex Headless Token &amp; XSS Auditor CLI</h2>
+      <p>
+        Want to verify your Tebex Public Token and audit your existing store packages for unsafe HTML or broken image URLs? Run our free MIT Python 3 stdlib CLI (<a href="https://github.com/gusikows5/tebex-headless-preflight" target="_blank" rel="noopener">github.com/gusikows5/tebex-headless-preflight</a>)—zero <code>pip install</code> required.
+      </p>
+
+      <h2>4. Deploy Ready-to-Run in 5 Minutes with OrbisStore ($24.99)</h2>
+      <p>
+        <strong>OrbisStore v1.0.0</strong> includes <em>both</em> deployment modes in one DRM-free download:
+      </p>
+      <ul style="color: var(--text-secondary);">
+        <li><strong>Mode A — Zero-VPS Static Headless SPA:</strong> Zero Node/npm build required; edit <code>store.config.js</code> and drop onto Cloudflare Pages, Netlify, or GitHub Pages for <code>$0/mo</code>.</li>
+        <li><strong>Mode B — Complete 17-File Tebex Plus Twig Theme:</strong> If you later upgrade to Tebex Plus, upload the included 17 Twig templates directly with identical visual presets.</li>
+      </ul>
+      <div style="display:flex;gap:0.8rem;flex-wrap:wrap;margin-top:1.25rem;">
+        <a class="btn btn-emerald" href="https://www.creem.io/product/prod_1kA9Rd4X5w3YjzG2ujW6ur?theme=dark" target="_blank" rel="noopener">Instant Checkout — OrbisStore ($24.99)</a>
+        <a class="btn btn-secondary" href="../demo-store/">Open Live Interactive Demo</a>
+        <a class="btn btn-secondary" href="../">Explore Full OrbisForge Stack</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

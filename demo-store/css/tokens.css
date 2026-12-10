@@ -1,0 +1,136 @@
+/* ==========================================================================
+   OrbisStore v1.0.0 — Precision Gaming Commerce Design Tokens
+   Zero-Framework CSS Custom Properties | Dual Non-AI Studio Presets
+   ========================================================================== */
+
+:root,
+html[data-theme="orbis-runic"] {
+  color-scheme: dark;
+
+  /* Surface Architecture — Preset 1: Orbis Runic (Hytale Skyblock & Lifesteal) */
+  --bg-canvas: #0a0f1c;
+  --bg-canvas-elevated: #0d1425;
+  --bg-panel: #11192c;
+  --bg-panel-hover: #152038;
+  --bg-panel-raised: #182540;
+  --bg-input: #0b1120;
+  --bg-backdrop: rgba(5, 9, 18, 0.78);
+
+  /* Structural Hairlines (1px Precision) */
+  --border-subtle: #17223b;
+  --border-hairline: #1e2d4a;
+  --border-strong: #2c426b;
+
+  /* Brand Accents — Forged Gold & Aether Cyan */
+  --accent-primary: #f59e0b;
+  --accent-primary-hover: #fbbf24;
+  --accent-primary-muted: rgba(245, 158, 11, 0.13);
+  --accent-primary-border: rgba(245, 158, 11, 0.38);
+  --accent-on-primary: #0a0f1c;
+
+  --accent-secondary: #38bdf8;
+  --accent-secondary-hover: #7dd3fc;
+  --accent-secondary-muted: rgba(56, 189, 248, 0.12);
+  --accent-secondary-border: rgba(56, 189, 248, 0.34);
+
+  /* Semantic Telemetry */
+  --status-online: #22c55e;
+  --status-online-muted: rgba(34, 197, 94, 0.14);
+  --status-online-border: rgba(34, 197, 94, 0.36);
+  --status-warning: #fbbf24;
+  --status-danger: #ef4444;
+  --status-danger-muted: rgba(239, 68, 68, 0.14);
+
+  /* Typography Ink Hierarchy (Avoids harsh 100% #ffffff glare) */
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #8b9bb4;
+  --text-faint: #64748b;
+
+  /* Subtle Surface Texture & Ambient Top Illumination (Non-SaaS, Crisp Armory Feel) */
+  --hero-surface-bg: radial-gradient(75% 110% at 88% 12%, rgba(245, 158, 11, 0.10) 0%, rgba(56, 189, 248, 0.05) 42%, rgba(17, 25, 44, 0) 75%), #11192c;
+  --spotlight-surface-bg: linear-gradient(115deg, rgba(245, 158, 11, 0.09) 0%, rgba(17, 25, 44, 0.96) 52%, rgba(56, 189, 248, 0.06) 100%);
+  --grid-line-color: rgba(30, 45, 74, 0.34);
+
+  /* Native Browser UI Hooks */
+  --scrollbar-track: #0a0f1c;
+  --scrollbar-thumb: #26385c;
+  --focus-ring: 0 0 0 2px #0a0f1c, 0 0 0 4px #38bdf8;
+
+  /* Elevation Shadows */
+  --shadow-sm: 0 1px 2px rgba(3, 6, 14, 0.45);
+  --shadow-md: 0 8px 24px -6px rgba(3, 6, 14, 0.65);
+  --shadow-lg: 0 20px 44px -10px rgba(2, 5, 12, 0.82);
+
+  /* Typography Families (Zero Reflex Fonts; Technical Armory Display + Clean Grotesque + Tabular Mono) */
+  --font-display: "Chakra Petch", "Bahnschrift", "DIN Alternate", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Archivo", "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", ui-monospace, monospace;
+
+  /* Named Border Radius Scale */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+
+  /* Spacing & Container Scale (4px Base Grid) */
+  --container-max: 1280px;
+  --header-height: 68px;
+  --sidebar-width: 336px;
+
+  /* Motion Curves (Compositor-safe, exponential deceleration) */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 140ms;
+  --duration-normal: 220ms;
+
+  accent-color: var(--accent-primary);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* ==========================================================================
+   Preset 2: Obsidian Modern (Minecraft / Rust / FiveM / Multi-Game Networks)
+   ========================================================================== */
+html[data-theme="obsidian-modern"] {
+  color-scheme: dark;
+
+  --bg-canvas: #09090b;
+  --bg-canvas-elevated: #0e0e12;
+  --bg-panel: #141418;
+  --bg-panel-hover: #1b1b21;
+  --bg-panel-raised: #202027;
+  --bg-input: #0c0c0f;
+  --bg-backdrop: rgba(4, 4, 6, 0.80);
+
+  --border-subtle: #1d1d22;
+  --border-hairline: #27272a;
+  --border-strong: #3f3f46;
+
+  --accent-primary: #10b981;
+  --accent-primary-hover: #34d399;
+  --accent-primary-muted: rgba(16, 185, 129, 0.13);
+  --accent-primary-border: rgba(16, 185, 129, 0.38);
+  --accent-on-primary: #04160e;
+
+  --accent-secondary: #fbbf24;
+  --accent-secondary-hover: #fcd34d;
+  --accent-secondary-muted: rgba(251, 191, 36, 0.12);
+  --accent-secondary-border: rgba(251, 191, 36, 0.34);
+
+  --status-online: #22c55e;
+  --status-online-muted: rgba(34, 197, 94, 0.14);
+  --status-online-border: rgba(34, 197, 94, 0.36);
+
+  --text-primary: #f4f4f5;
+  --text-secondary: #d4d4d8;
+  --text-muted: #a1a1aa;
+  --text-faint: #71717a;
+
+  --hero-surface-bg: radial-gradient(75% 110% at 88% 12%, rgba(16, 185, 129, 0.10) 0%, rgba(251, 191, 36, 0.04) 45%, rgba(20, 20, 24, 0) 75%), #141418;
+  --spotlight-surface-bg: linear-gradient(115deg, rgba(16, 185, 129, 0.09) 0%, rgba(20, 20, 24, 0.97) 55%, rgba(251, 191, 36, 0.05) 100%);
+  --grid-line-color: rgba(39, 39, 42, 0.42);
+
+  --scrollbar-track: #09090b;
+  --scrollbar-thumb: #323238;
+  --focus-ring: 0 0 0 2px #09090b, 0 0 0 4px #10b981;
+}

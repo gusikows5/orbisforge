@@ -84,6 +84,14 @@ function openProductModal(productId, initialSlideIndex = 0) {
     buttons.push(buyDirect);
   }
 
+  if (product.liveDemoUrl) {
+    const demoLink = document.createElement("a");
+    demoLink.className = "btn btn-primary";
+    demoLink.href = product.liveDemoUrl;
+    demoLink.textContent = "Launch Live Store Demo ↗";
+    buttons.push(demoLink);
+  }
+
   const instantInvoice = document.createElement("a");
   instantInvoice.className = product.directCheckoutUrl ? "btn btn-secondary" : "btn btn-emerald";
   instantInvoice.href = buildDirectInvoiceMailto(product);

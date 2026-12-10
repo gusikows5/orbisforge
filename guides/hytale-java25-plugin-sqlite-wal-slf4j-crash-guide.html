@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hytale Java 25 Plugin Guide: Shading org.sqlite WAL Without org.slf4j Logger Crashes or Rollback Dupes</title>
+  <meta name="description" content="Engineering reference for Hytale Java 25 plugin developers and server owners: configure Gradle 9 ShadowJar for org.xerial:sqlite-jdbc JNI without org.slf4j HytaleServer crashes and prevent world-rollback reward duplication." />
+  <link rel="canonical" href="https://orbisforge.dev/guides/hytale-java25-plugin-sqlite-wal-slf4j-crash-guide.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Hytale Java 25 Plugins: Shading SQLite WAL Without org.slf4j Crashes or Crash-Rollback Dupes" />
+  <meta property="og:description" content="Exact Gradle 9 + OpenJDK 25 ShadowJar configuration for com.hypixel.hytale:Server:0.7.7 plus crash-rollback-safe SQLite WAL reward ledgers." />
+  <meta property="og:url" content="https://orbisforge.dev/guides/hytale-java25-plugin-sqlite-wal-slf4j-crash-guide.html" />
+  <meta property="og:image" content="https://orbisforge.dev/assets/orbis-bp-showcase-2.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://orbisforge.dev/assets/orbis-bp-showcase-2.png" />
+  <link rel="icon" type="image/png" href="../assets/orbisforge-avatar.png" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../">
+        <img src="../assets/orbisforge-avatar.png" alt="OrbisForge Emblem" width="34" height="34" />
+        <span>OrbisForge Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="https://github.com/gusikows5/hytale-java25-sqlite-starter" target="_blank" rel="noopener">Free Java 25 Starter</a>
+        <a href="../#commercial-stack">OrbisBattlePass</a>
+        <a class="btn btn-emerald" href="https://www.creem.io/product/prod_6Eayffj369TTiVk8QTr7s8?theme=dark" target="_blank" rel="noopener">Get OrbisBattlePass ($15.99)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container" style="max-inline-size: 880px;">
+      <span class="pill-badge">Hytale Java 25 Plugin Engineering • Gradle 9 + SQLite WAL</span>
+      <h1 style="margin: 0.8rem 0 1rem;">Shading <code>org.sqlite</code> WAL in Hytale Java 25 Plugins Without <code>org.slf4j</code> Logger Crashes or World-Rollback Dupes</h1>
+      <p style="color: var(--text-secondary); font-size: 1.05rem;">
+        Building persistence-heavy plugins (Season Passes, Quests, Economies, Tebex Fulfillment) against <code>com.hypixel.hytale:Server:0.7.7</code> on OpenJDK 25 exposes three subtle classloader and storage traps.
+      </p>
+
+      <h2>1. Never Shade <code>org/slf4j/**</code> AND Never Relocate <code>org.sqlite</code></h2>
+      <p>
+        <code>org.xerial:sqlite-jdbc</code> pulls <code>slf4j-api</code> transitively. If your fat JAR includes <code>org/slf4j/**</code>, it clashes with <code>HytaleServer</code>'s plugin classloader. Conversely, if you blindly relocate <code>org.sqlite</code> in <code>shadowJar</code>, native C/JNI bindings inside <code>org/sqlite/native/...</code> fail to link at runtime on Linux and Windows hosts.
+      </p>
+      <p>Use this exact Gradle 9 + Java 25 <code>shadowJar</code> configuration (available in our free MIT starter <a href="https://github.com/gusikows5/hytale-java25-sqlite-starter" target="_blank" rel="noopener">hytale-java25-sqlite-starter</a>):</p>
+      <pre style="background:#080d1a;border:1px solid var(--border-subtle);padding:1rem;border-radius:10px;overflow:auto;"><code>dependencies {
+    compileOnly("com.hypixel.hytale:Server:0.7.7")
+    implementation("org.xerial:sqlite-jdbc:3.49.1.0") {
+        exclude(group = "org.slf4j", module = "slf4j-api")
+    }
+}
+tasks.shadowJar {
+    exclude("org/slf4j/**", "META-INF/services/org.slf4j.*", "META-INF/maven/org.slf4j/**")
+    // Keep org.sqlite unrelocated so native .so/.dll JNI bindings resolve cleanly!
+}</code></pre>
+
+      <h2>2. Why Flat YAML/JSON Trackers Allow 5-Minute World Crash-Rollback Dupes</h2>
+      <p>
+        When a Hytale world thread crashes and reverts chunk state by several minutes while external economy or crate inventories diverge, flat-file claim trackers let players claim high-tier rewards repeatedly. Committing claims to an external SQLite database running <code>PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;</code> with a <code>UNIQUE(season_id, player_uuid, tier, track)</code> constraint <em>before</em> dispatching console rewards eliminates double-claims deterministically.
+      </p>
+
+      <div class="checkout-box" style="margin-block: 1.75rem;">
+        <strong style="color: var(--accent-emerald-soft);">Need a Production 50-Tier Dual-Track Hytale BattlePass &amp; 36 Rotating Quests Today?</strong>
+        <p style="margin: 0.45rem 0 0.9rem; color: var(--text-secondary); font-size: 0.92rem;">
+          Clone our free MIT starter &amp; JAR bytecode auditor, or deploy <strong>OrbisBattlePass v1.0.0 ($15.99)</strong>—complete with 50 Free + Tebex VIP tiers, 36 rotating Daily/Weekly quests, Native Custom <code>.ui</code> + chat pagination fallback, and offline Tebex purchase &amp; chargeback queues:
+        </p>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+          <a class="btn btn-secondary" href="https://github.com/gusikows5/hytale-java25-sqlite-starter" target="_blank" rel="noopener">Clone Free Java 25 SQLite Starter (MIT)</a>
+          <a class="btn btn-primary" href="https://www.creem.io/product/prod_6Eayffj369TTiVk8QTr7s8?theme=dark" target="_blank" rel="noopener">Instant Checkout — OrbisBattlePass ($15.99)</a>
+          <a class="btn btn-emerald" href="https://www.creem.io/product/prod_zWZnwrrzSBqhgoY4uh5JL?theme=dark" target="_blank" rel="noopener">Complete 3-in-1 Server Bundle ($49.99)</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

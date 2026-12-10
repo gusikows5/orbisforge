@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="orbis-runic">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Official Game Server Storefront — Instant in-game command delivery for Cumulative Lifetime Ranks, Supply Crate Keys, and Global Network Boosters via Official Tebex Checkout.">
+  <title>Live Demo: OrbisStore — Zero-VPS Headless Tebex Storefront (Minecraft, FiveM, Rust &amp; Hytale)</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Live Interactive Demo — OrbisStore Zero-VPS Headless Tebex Storefront">
+  <meta property="og:description" content="Try the zero-build static Tebex Headless SPA + Tebex.js modal live. Host free on Cloudflare Pages ($0/mo — no £12.50/mo Tebex Plus needed). Works with Minecraft, FiveM, Rust &amp; Hytale.">
+  <meta property="og:url" content="https://orbisforge.dev/demo-store/">
+  <meta property="og:image" content="https://orbisforge.dev/assets/orbis-store-cover-1.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://orbisforge.dev/assets/orbis-store-cover-1.png">
+  <link rel="canonical" href="https://orbisforge.dev/demo-store/">
+  <link rel="icon" type="image/svg+xml" href="./assets/badges/orbis-crest.svg">
+
+  <!-- Non-Reflex Studio Typography (Gracefully degrades offline to Bahnschrift / Segoe UI / Cascadia Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@500;600;700&display=swap">
+
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+  <div style="position:relative;z-index:50;background:linear-gradient(90deg,#061814,#0b192e,#1a1305);border-bottom:1px solid rgba(16,185,129,0.45);padding:8px 16px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;color:#f8fafc;">
+    <div style="max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <a href="../" style="color:#38bdf8;text-decoration:none;font-weight:600;">← OrbisForge.dev</a>
+        <span style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(16,185,129,0.45);padding:2px 8px;border-radius:999px;font-weight:700;font-size:11px;letter-spacing:0.04em;">LIVE INTERACTIVE DEMO</span>
+        <span style="color:#cbd5e1;"><strong>OrbisStore v1.0</strong> — Works on <strong>Minecraft, FiveM, Rust &amp; Hytale</strong> Tebex stores (Save £12.50/mo Tebex Plus!)</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <a href="https://www.creem.io/product/prod_1kA9Rd4X5w3YjzG2ujW6ur?theme=dark" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#10b981,#059669);color:#04130e;font-weight:700;padding:6px 13px;border-radius:8px;text-decoration:none;">Buy Full Theme + 17-File Twig Suite ($24.99) →</a>
+      </div>
+    </div>
+  </div>
+  <a class="skip-link" href="#catalog-anchor">Skip to store catalog</a>
+
+  <!-- ======================================================================
+       1. TOP UTILITY & BRAND TELEMETRY HEADER
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="store-container header-inner">
+      <div class="header-brand-cluster">
+        <a href="./" class="brand-link" aria-label="Storefront Home">
+          <span class="brand-crest-wrap" aria-hidden="true">
+            <img class="brand-crest-orbis" src="./assets/badges/orbis-crest.svg" width="34" height="34" alt="">
+            <img class="brand-crest-obsidian" src="./assets/badges/obsidian-crest.svg" width="34" height="34" alt="">
+          </span>
+          <span class="brand-text-group">
+            <span id="store-brand-name">OrbisForge Store</span>
+            <span class="brand-subtag">Official Server Armory</span>
+          </span>
+        </a>
+
+        <button type="button" id="server-ip-btn" class="telemetry-pill" title="Click to copy server address">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="server-ip-text">play.orbisnetwork.gg:5520</span>
+          <span class="online-counter-chip"><span id="server-online-count">184</span> Online</span>
+        </button>
+
+        <a id="discord-link-btn" class="telemetry-pill" href="https://discord.gg/orbisforge" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18.9 5.3A15.4 15.4 0 0 0 15 4.1l-.5 1a14 14 0 0 0-5 0l-.5-1a15.4 15.4 0 0 0-3.9 1.2C2.6 9 1.9 12.6 2.2 16.2a15.7 15.7 0 0 0 4.8 2.4l1-1.6a10 10 0 0 1-1.6-.8l.4-.3a11.3 11.3 0 0 0 10.4 0l.4.3c-.5.3-1 .6-1.6.8l1 1.6a15.7 15.7 0 0 0 4.8-2.4c.4-4.1-.7-7.7-2.9-10.9ZM8.7 14c-.9 0-1.7-.9-1.7-1.9 0-1 .8-1.9 1.7-1.9s1.7.9 1.7 1.9c0 1-.8 1.9-1.7 1.9Zm6.6 0c-.9 0-1.7-.9-1.7-1.9 0-1 .8-1.9 1.7-1.9s1.7.9 1.7 1.9c0 1-.8 1.9-1.7 1.9Z" fill="currentColor"/>
+          </svg>
+          <span>Discord</span>
+          <span class="discord-counter-chip"><span id="discord-online-count">642</span></span>
+        </a>
+      </div>
+
+      <div class="header-controls-cluster">
+        <button type="button" id="theme-toggle-btn" class="preset-switcher-pill" title="Switch visual theme &amp; demo preset"><span class="preset-swatch-dot" aria-hidden="true"></span>Preset: Orbis Runic</button>
+
+        <select id="currency-select" class="currency-select" aria-label="Select store currency">
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (&euro;)</option>
+          <option value="GBP">GBP (&pound;)</option>
+          <option value="CAD">CAD ($)</option>
+          <option value="AUD">AUD ($)</option>
+        </select>
+
+        <button type="button" id="player-auth-btn" class="header-action-btn" aria-haspopup="dialog" aria-controls="player-modal">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
+            <path d="M4 20c0-3.8 3.6-6.5 8-6.5s8 2.7 8 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+          </svg>
+          <span id="active-player-label">Login Player</span>
+        </button>
+
+        <button type="button" id="cart-open-btn" class="header-action-btn cart-btn" aria-haspopup="dialog" aria-controls="cart-drawer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 4h2.5l2.2 10.5h10.8L21 7H6.5" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+            <circle cx="9.5" cy="19" r="1.6" fill="currentColor"/>
+            <circle cx="17.5" cy="19" r="1.6" fill="currentColor"/>
+          </svg>
+          <span>Basket</span>
+          <span id="cart-count-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       2. HERO ARMORY BANNER & TRUST STRIP
+       ====================================================================== -->
+  <section class="hero-section" aria-labelledby="store-hero-title">
+    <div class="store-container">
+      <div class="hero-frame">
+        <div class="hero-copy">
+          <span id="store-hero-badge" class="hero-eyebrow">HYTALE EARLY ACCESS &bull; SKYBLOCK &amp; LIFESTEAL SEASON I</span>
+          <h1 id="store-hero-title">Forge Your Skyblock Realm &amp; Lifesteal Legacy</h1>
+          <p id="store-hero-subtitle">
+            100% Fair-Play Non-P2W Server Monetization. Instant in-game command delivery for Cumulative Lifetime Ranks, Tactical Supply Keys, and Server-Wide 1.5x Boosters.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#catalog-anchor" class="btn btn-primary">Browse Store Armory</a>
+            <a href="#rank-matrix-section" class="btn btn-secondary">Compare 7-Tier Rank Matrix</a>
+          </div>
+
+          <div class="trust-strip" aria-label="Storefront guarantees">
+            <span class="trust-strip-item">
+              <span class="trust-strip-dot" aria-hidden="true"></span>
+              <span>Zero Monthly Fee &bull; Secured by Official Tebex Checkout</span>
+            </span>
+            <span class="trust-strip-item">
+              <span class="trust-strip-dot" aria-hidden="true"></span>
+              <span>Cumulative Tier Upgrades</span>
+            </span>
+            <span class="trust-strip-item">
+              <span class="trust-strip-dot" aria-hidden="true"></span>
+              <span>Instant Offline-Safe Delivery</span>
+            </span>
+          </div>
+        </div>
+
+        <aside class="hero-telemetry-panel" aria-label="Tier emblem overview">
+          <div class="telemetry-ledger-header">
+            <span class="telemetry-ledger-title">Cumulative Rank Progression</span>
+            <span class="online-counter-chip">Non-P2W Verified</span>
+          </div>
+
+          <div class="telemetry-badge-row">
+            <div class="telemetry-emblem-tile">
+              <img src="./assets/badges/vip.svg" width="34" height="34" alt="VIP Geometric Crest">
+              <span class="telemetry-emblem-name">VIP Tier</span>
+              <span class="telemetry-emblem-meta tabular">Weight 100</span>
+            </div>
+            <div class="telemetry-emblem-tile">
+              <img src="./assets/badges/mvp.svg" width="34" height="34" alt="MVP Geometric Crest">
+              <span class="telemetry-emblem-name">MVP Tier</span>
+              <span class="telemetry-emblem-meta tabular">Weight 250</span>
+            </div>
+            <div class="telemetry-emblem-tile">
+              <img src="./assets/badges/legend.svg" width="34" height="34" alt="Legend Geometric Crest">
+              <span class="telemetry-emblem-name">Legend Tier</span>
+              <span class="telemetry-emblem-meta tabular">Weight 500</span>
+            </div>
+          </div>
+
+          <div class="telemetry-compliance-note">
+            <span>Pay only the rank difference when upgrading</span>
+            <span class="tabular">&lt; 10s Dispatch</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       3. MAIN 2-COLUMN COMMERCE LAYOUT (CATALOG + SIDEBAR WIDGETS)
+       ====================================================================== -->
+  <main id="catalog-anchor" class="commerce-main">
+    <div class="store-container commerce-grid">
+
+      <!-- LEFT / MAIN CATALOG WORKSPACE -->
+      <div class="catalog-column">
+        <!-- Category Filter Bar -->
+        <div class="catalog-toolbar">
+          <nav id="category-nav" aria-label="Store package categories">
+            <button type="button" class="cat-pill active" data-category-id="all">All Packages</button>
+          </nav>
+        </div>
+
+        <!-- Featured Package Spotlight Banner -->
+        <section id="featured-spotlight" aria-label="Featured package spotlight"></section>
+
+        <!-- Package Cards Grid -->
+        <section aria-label="Available packages">
+          <div id="package-grid"></div>
+        </section>
+
+        <!-- 7-Tier Rank Perk Comparison Matrix Section -->
+        <section id="rank-matrix-section" aria-labelledby="rank-matrix-heading">
+          <div class="section-header-bar">
+            <div>
+              <div class="section-eyebrow">1:1 Permission Hierarchy Alignment</div>
+              <h2 id="rank-matrix-heading" class="section-title">7-Tier Server Rank Perk Comparison Matrix</h2>
+              <p id="rank-matrix-subheading" class="section-subtitle">
+                Compare Free, Playtime-Earned, Cumulative Store Tiers, and Staff permissions side-by-side.
+              </p>
+            </div>
+          </div>
+
+          <div class="matrix-table-wrapper" tabindex="0" role="region" aria-labelledby="rank-matrix-heading">
+            <table class="rank-matrix-table">
+              <thead id="rank-matrix-thead"></thead>
+              <tbody id="rank-matrix-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT SIDEBAR MODULES -->
+      <aside class="sidebar-column" aria-label="Community widgets and payment security">
+        <!-- Widget 1: Monthly Community Goal -->
+        <section class="sidebar-card" aria-labelledby="goal-card-heading">
+          <div class="sidebar-card-header">
+            <h2 id="goal-card-heading" class="sidebar-card-title">Monthly Community Goal</h2>
+            <span class="sidebar-tag">Hardware</span>
+          </div>
+          <div class="goal-track" role="progressbar" aria-labelledby="goal-card-heading" aria-valuemin="0" aria-valuemax="100">
+            <div id="goal-progress-bar" style="width: 77%;"></div>
+          </div>
+          <div id="goal-progress-label">$385.00 / $500.00 (77%)</div>
+        </section>
+
+        <!-- Widget 2: Top Supporter of the Month -->
+        <section class="sidebar-card" aria-labelledby="top-donator-heading">
+          <div class="sidebar-card-header">
+            <h2 id="top-donator-heading" class="sidebar-card-title">Top Supporter of the Month</h2>
+            <span class="sidebar-tag">Monthly MVP</span>
+          </div>
+          <div id="top-donator-card">
+            <img class="donator-avatar" src="./assets/badges/legend.svg" width="40" height="40" alt="Top supporter emblem">
+            <div class="donator-meta">
+              <span class="donator-name">AetherVanguard</span>
+              <span class="donator-amount tabular">Sovereign Patron &bull; $44.97</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Widget 3: Recent Supporters Feed -->
+        <section class="sidebar-card" aria-labelledby="recent-supporters-heading">
+          <div class="sidebar-card-header">
+            <h2 id="recent-supporters-heading" class="sidebar-card-title">Recent Supporters</h2>
+            <span class="sidebar-tag">Live Dispatch</span>
+          </div>
+          <ul id="recent-payments-list"></ul>
+        </section>
+
+        <!-- Widget 4: Tebex Merchant-of-Record SSL & Chargeback-Protected Trust Card -->
+        <section class="sidebar-card tebex-trust-card" aria-labelledby="tebex-trust-heading">
+          <div class="trust-card-top">
+            <img src="./assets/badges/tebex-shield.svg" width="32" height="32" alt="Tebex Verified Shield">
+            <div>
+              <h2 id="tebex-trust-heading" class="sidebar-card-title">Tebex Merchant of Record</h2>
+              <span class="brand-subtag">256-Bit SSL &amp; Chargeback Shield</span>
+            </div>
+          </div>
+          <ul class="trust-checklist">
+            <li><span class="trust-check-mark" aria-hidden="true">&#10003;</span><span>Official Tebex.js Embedded Checkout</span></li>
+            <li><span class="trust-check-mark" aria-hidden="true">&#10003;</span><span>PayPal, Apple Pay, Google Pay &amp; 100+ Local Gateways</span></li>
+            <li><span class="trust-check-mark" aria-hidden="true">&#10003;</span><span>Global VAT/Tax Compliance &amp; Fraud Protection</span></li>
+            <li><span class="trust-check-mark" aria-hidden="true">&#10003;</span><span>Automated In-Game Fulfillment (&lt; 60 Seconds)</span></li>
+          </ul>
+        </section>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- ======================================================================
+       4. FOOTER (TEBEX MERCHANT OF RECORD & NON-AFFILIATION DISCLOSURE)
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="store-container footer-inner">
+      <p>Secured by Tebex Merchant of Record &bull; Not affiliated with Hypixel Studios or Mojang AB.</p>
+      <div class="footer-links">
+        <span>All digital purchases support dedicated server infrastructure</span>
+        <a href="https://checkout.tebex.io/terms" target="_blank" rel="noopener noreferrer">Tebex Terms &amp; Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       5. NATIVE <dialog> MODALS & FULL-HEIGHT RIGHT SLIDE-OVER CART DRAWER
+       ====================================================================== -->
+
+  <!-- Player Username Authentication Modal -->
+  <dialog id="player-modal" class="modal-dialog" aria-labelledby="player-modal-title" closedby="any">
+    <div class="modal-header">
+      <div class="modal-header-title-stack">
+        <span class="pkg-badge">In-Game Fulfillment</span>
+        <h1 id="player-modal-title" class="section-title">Bind Player Username</h1>
+      </div>
+      <button type="button" id="player-modal-close" class="icon-close-btn" aria-label="Close player login dialog">&#10005;</button>
+    </div>
+
+    <form id="player-form" novalidate>
+      <div class="modal-body">
+        <div class="field-group">
+          <label for="player-username-input" class="field-label">Exact In-Game Username</label>
+          <input
+            type="text"
+            id="player-username-input"
+            class="text-input"
+            name="username"
+            autocomplete="off"
+            spellcheck="false"
+            minlength="3"
+            maxlength="16"
+            pattern="^[A-Za-z0-9_]{3,16}$"
+            placeholder="Enter exact in-game username"
+            required
+            autofocus
+          >
+        </div>
+        <p class="section-subtitle">
+          3&ndash;16 characters (letters, numbers, underscores). Ranks and global boosters deliver offline; crate keys queue safely until you join with free inventory space.
+        </p>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="player-logout-btn" class="btn btn-ghost">Sign Out</button>
+        <button type="submit" class="btn btn-primary">Save Player Identity</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Package Detail & Gift Configuration Modal -->
+  <dialog id="package-modal" class="modal-dialog" aria-labelledby="modal-pkg-title" closedby="any">
+    <div class="modal-header">
+      <div class="modal-header-title-stack">
+        <span id="modal-pkg-badge" class="pkg-badge">Package</span>
+        <h1 id="modal-pkg-title" class="section-title">Package Details</h1>
+      </div>
+      <div class="modal-header-right">
+        <span id="modal-pkg-price" class="pkg-price tabular">$0.00</span>
+        <button type="button" id="modal-close-btn" class="icon-close-btn" aria-label="Close package details">&#10005;</button>
+      </div>
+    </div>
+
+    <div class="modal-body">
+      <div id="modal-pkg-body"></div>
+
+      <div class="pkg-purchase-controls">
+        <div class="field-group">
+          <label for="modal-qty-input" class="field-label">Quantity</label>
+          <input type="number" id="modal-qty-input" class="text-input tabular" min="1" max="99" value="1">
+        </div>
+
+        <label class="checkbox-row" for="modal-gift-checkbox">
+          <input type="checkbox" id="modal-gift-checkbox">
+          <span>Gift this package to a friend</span>
+        </label>
+      </div>
+
+      <div id="modal-gift-field" class="field-group" hidden>
+        <label for="modal-gift-username" class="field-label">Recipient In-Game Username</label>
+        <input
+          type="text"
+          id="modal-gift-username"
+          class="text-input"
+          autocomplete="off"
+          spellcheck="false"
+          minlength="3"
+          maxlength="16"
+          placeholder="Enter friend's exact username"
+        >
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" id="modal-add-btn" class="btn btn-primary">Add to Basket</button>
+    </div>
+  </dialog>
+
+  <!-- Right Slide-Over Basket & Tebex Checkout Drawer -->
+  <dialog id="cart-drawer" class="cart-drawer" aria-labelledby="cart-drawer-title" closedby="any">
+    <div class="cart-drawer-header">
+      <div>
+        <h1 id="cart-drawer-title" class="section-title">Store Basket</h1>
+        <span class="brand-subtag">Official Tebex Basket Session</span>
+      </div>
+      <button type="button" id="cart-close-btn" class="icon-close-btn" aria-label="Close basket drawer">&#10005;</button>
+    </div>
+
+    <div class="cart-drawer-body">
+      <div id="cart-items-list">
+        <div class="cart-empty-state">Your basket is currently empty. Select a rank, crate key bundle, or global booster to begin.</div>
+      </div>
+
+      <div class="promo-codes-box">
+        <form id="coupon-form" class="inline-code-form" novalidate>
+          <input
+            type="text"
+            id="coupon-input"
+            class="text-input"
+            placeholder="Coupon code (e.g. ORBIS10)"
+            aria-label="Coupon code"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button type="submit" class="btn btn-secondary">Apply</button>
+        </form>
+
+        <form id="creator-form" class="inline-code-form" novalidate>
+          <input
+            type="text"
+            id="creator-input"
+            class="text-input"
+            placeholder="Creator code (e.g. ORBISFORGE)"
+            aria-label="Creator code"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button type="submit" class="btn btn-secondary">Support</button>
+        </form>
+
+        <div id="active-discounts-list" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="cart-drawer-footer">
+      <div class="cart-ledger">
+        <div class="cart-ledger-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal" class="tabular">$0.00</span>
+        </div>
+        <div class="cart-ledger-row discount-row">
+          <span>Active Discounts</span>
+          <span id="cart-discount" class="tabular">-$0.00</span>
+        </div>
+        <div class="cart-ledger-row total-row">
+          <span>Total Due</span>
+          <span id="cart-total" class="tabular">$0.00</span>
+        </div>
+      </div>
+
+      <button type="button" id="checkout-launch-btn" class="btn btn-primary">
+        Launch Official Tebex Checkout
+      </button>
+    </div>
+  </dialog>
+
+  <!-- Non-Blocking Toast Feedback Stack -->
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Exact Script Loading Sequence -->
+  <script src="https://js.tebex.io/v/1.js" defer></script>
+  <script src="./store.config.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
